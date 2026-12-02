@@ -1,0 +1,2 @@
+export async function workspace(){for(let i=0;i<100;i++){if(window.parent!==window&&window.parent.usbLab)return window.parent.usbLab;await new Promise(r=>setTimeout(r,50))}throw Error('共用裝置服務未載入，請重新整理首頁。')}
+export function download(name,data,type='application/json'){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

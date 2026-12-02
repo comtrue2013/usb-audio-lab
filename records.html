@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>if(!new URLSearchParams(location.search).has('embedded'))location.replace('./#records');</script>
+  <title>測試紀錄 · USB Lab</title>
+  <link rel="stylesheet" href="workspace.css?v=0.26.1124.1">
+  <link rel="stylesheet" href="modern.css?v=0.26.1124.1">
+</head>
+<body>
+<main class="compact records-page">
+  <h1>測試紀錄</h1>
+  <section class="card">
+    <h2>原站私人紀錄與問題追蹤</h2>
+    <p>私人紀錄保留在原站，需擁有者登入。</p>
+    <p><a href="https://usb-audio-lab.comtrue2013.workers.dev/#records" target="_blank" rel="noopener noreferrer">開啟原站私人紀錄（另開分頁）</a></p>
+  </section>
+  <section class="card">
+    <h2>本機測試結果</h2>
+    <p class="muted">此站的新測試結果與診斷只存於目前瀏覽器，不會自動上傳原站。原站的本機紀錄不會隨網址搬移；請在原站另行匯出。</p>
+    <div class="row">
+      <button id="exportRuns">下載測試結果 JSON</button>
+      <button id="exportDiagnostics">下載本次診斷 JSON</button>
+    </div>
+    <p id="recordCount" class="status" role="status"></p>
+    <div style="overflow-x:auto">
+      <table>
+        <caption>目前瀏覽器最近 300 筆測試結果</caption>
+        <thead><tr><th scope="col">時間</th><th scope="col">測試</th><th scope="col">狀態</th><th scope="col">摘要</th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table>
+    </div>
+    <p class="muted">清除瀏覽器資料會刪除本機紀錄，請下載保留。診斷僅保留有限筆數的事件。</p>
+  </section>
+</main>
+<script type="module" src="records.mjs"></script>
+</body>
+</html>
